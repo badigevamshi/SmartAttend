@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartAttend</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+<h1>📘 SmartAttend</h1>
+
+<p class="date" id="todayDate"></p>
+
+<form method="POST" action="/add">
+<label>Total Classes Today</label>
+<input type="number" name="total" required>
+
+<label>Classes Attended Today</label>
+<input type="number" name="attended" required>
+
+<button type="submit">Save</button>
+</form>
+
+<form method="POST" action="/reset" class="reset-form">
+<button type="submit" class="reset-btn">Reset</button>
+</form>
+
+{% if total > 0 %}
+<div class="result">
+<p><b>Total Classes:</b> {{ total }}</p>
+<p><b>Classes Attended:</b> {{ attended }}</p>
+<p class="percent">Attendance: {{ percentage }}%</p>
+
+{% if status %}
+<div class="bunk-box {{ status|lower }}">
+<h3>🎯 Status: {{ status }}</h3>
+<p>{{ bunk_message }}</p>
+
+{% if percentage and percentage >= 75 %}
+<div id="celebration"></div>
+{% endif %}
+</div>
+{% endif %}
+
+{% if required %}
+<p class="needed">
+Classes needed to reach 75%: {{ required }}
+</p>
+{% endif %}
+</div>
+{% endif %}
+</div>
+
+<script>
+const date = new Date();
+document.getElementById("todayDate").innerText =
+"📅 " + date.toDateString();
+</script>
+
+</body>
+</html>

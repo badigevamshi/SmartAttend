@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Attendance</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page">
+
+<div class="card">
+<h2>Add Today Attendance</h2>
+
+<form method="POST" action="/add">
+<label>Total Classes Today</label>
+<input type="number" name="total" required>
+
+<label>Classes You Attended</label>
+<input type="number" name="student_attended" required>
+
+<label>Classes Teacher Marked Absent</label>
+<input type="number" name="teacher_absent" required>
+
+<button type="submit">Submit</button>
+</form>
+
+<a href="/" class="link">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>
